@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Budget & Goals - WealthWhiz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Extra: space stat-header icons to the right */
+      .stat-header {
+        display: flex;
+        align-items: center;
+      }
+      .stat-title {
+        flex-grow: 1;
+      }
+      .stat-icon {
+        margin-left: auto;
+        font-size: 1.5rem;
+        color: var(--text-muted);
+      }
+      .stat-icon.blue {
+        color: var(--blue-600);
+      }
+      .stat-icon.red {
+        color: var(--red-600);
+      }
+      .stat-icon.emerald {
+        color: var(--emerald-600);
+      }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">₹</div>
+                    <div class="logo-text">
+                        <span class="logo-title">WealthWhiz</span>
+                        <span class="logo-subtitle">Student Finance</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Navigation</span>
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+                        <li><a href="expenses.html" class="nav-item"><i class="fas fa-credit-card"></i><span>Expenses</span></a></li>
+                        <li><a href="groups.html" class="nav-item"><i class="fas fa-users"></i><span>Group Expenses</span></a></li>
+                        <li><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a></li>
+                        <li><a href="budget.html" class="nav-item active"><i class="fas fa-bullseye"></i><span>Budget & Goals</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">V</div>
+                    <div class="user-info">
+                        <span class="user-name">Vedika </span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Budget & Goals</h1>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="setBudgetBtn">Set Budget</button>
+                    <button class="btn btn-primary" id="newGoalBtn">
+                        <i class="fas fa-plus"></i>
+                        New Goal
+                    </button>
+                </div>
+            </header>
+
+            <!-- Budget Content -->
+            <div class="content">
+                <!-- Budget Overview -->
+                <div class="stats-grid-3">
+                    <div class="stat-card blue-border">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Budget</span>
+                            <!-- Replaced rupee icon with piggy bank -->
+                            <i class="fas fa-wallet stat-icon blue"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value blue">₹68,000</div>
+                            <div class="stat-change">Monthly budget</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card red-border">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Spent</span>
+                            <i class="fas fa-chart-line stat-icon red"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value red">₹54,580</div>
+                            <div class="stat-change">80.3% of budget</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card emerald-border">
+                        <div class="stat-header">
+                            <span class="stat-title">Remaining</span>
+                            <i class="fas fa-piggy-bank stat-icon emerald"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value emerald">₹13,420</div>
+                            <div class="stat-change">Available to spend</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Set Budget Form -->
+                <div class="card" id="budgetForm" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            Set Monthly Budget
+                        </h3>
+                        <p class="card-description">Define spending limits for each category</p>
+                    </div>
+                    <div class="card-content">
+                        <form class="budget-form">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="budgetCategory">Category</label>
+                                    <select id="budgetCategory" required>
+                                        <option value="">Select category</option>
+                                        <option value="food">Food</option>
+                                        <option value="transport">Transport</option>
+                                        <option value="education">Education</option>
+                                        <option value="entertainment">Entertainment</option>
+                                        <option value="shopping">Shopping</option>
+                                        <option value="health">Health</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="budgetAmount">Budget Amount (₹)</label>
+                                    <input type="number" id="budgetAmount" step="0.01" placeholder="0.00" required />
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Set Budget</button>
+                                <button type="button" class="btn btn-outline" id="cancelBudgetBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Budget Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Budget Progress</h3>
+                        <p class="card-description">Track your spending against your budget</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="budget-progress">
+                            <div class="budget-item">
+                                <div class="budget-header">
+                                    <span class="budget-category">Food</span>
+                                </div>
+                                <div class="budget-amounts">
+                                    <span class="spent-amount">₹24,550 / ₹30,000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill emerald" style="width: 81.8%"></div>
+                                </div>
+                                <div class="budget-footer">
+                                    <span class="percentage">81.8% used</span>
+                                    <span class="remaining">₹5,450 remaining</span>
+                                </div>
+                            </div>
+
+                            <div class="budget-item">
+                                <div class="budget-header">
+                                    <span class="budget-category">Transport</span>
+                                </div>
+                                <div class="budget-amounts">
+                                    <span class="spent-amount">₹8,925 / ₹10,000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill emerald" style="width: 89.3%"></div>
+                                </div>
+                                <div class="budget-footer">
+                                    <span class="percentage">89.3% used</span>
+                                    <span class="remaining">₹1,075 remaining</span>
+                                </div>
+                            </div>
+
+                            <div class="budget-item">
+                                <div class="budget-header">
+                                    <span class="budget-category">Education</span>
+                                    <span class="over-budget-badge">Over Budget</span>
+                                </div>
+                                <div class="budget-amounts">
+                                    <span class="spent-amount">₹15,675 / ₹20,000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill emerald" style="width: 78.4%"></div>
+                                </div>
+                                <div class="budget-footer">
+                                    <span class="percentage">78.4% used</span>
+                                    <span class="remaining">₹4,325 remaining</span>
+                                </div>
+                            </div>
+
+                            <div class="budget-item">
+                                <div class="budget-header">
+                                    <span class="budget-category">Entertainment</span>
+                                </div>
+                                <div class="budget-amounts">
+                                    <span class="spent-amount">₹5,430 / ₹8,000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill emerald" style="width: 67.9%"></div>
+                                </div>
+                                <div class="budget-footer">
+                                    <span class="percentage">67.9% used</span>
+                                    <span class="remaining">₹2,570 remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Goal Form -->
+                <div class="card" id="goalForm" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-plus"></i>
+                            Create Savings Goal
+                        </h3>
+                        <p class="card-description">Set a target and deadline for your savings</p>
+                    </div>
+                    <div class="card-content">
+                        <form class="goal-form">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="goalName">Goal Name</label>
+                                    <input type="text" id="goalName" placeholder="e.g., Emergency Fund" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="targetAmount">Target Amount (₹)</label>
+                                    <input type="number" id="targetAmount" step="0.01" placeholder="100000.00" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="currentAmount">Current Amount (₹)</label>
+                                    <input type="number" id="currentAmount" step="0.01" placeholder="0.00" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="deadline">Target Date</label>
+                                    <input type="date" id="deadline" required />
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Create Goal</button>
+                                <button type="button" class="btn btn-outline" id="cancelGoalBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Savings Goals -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-bullseye"></i>
+                            Savings Goals
+                        </h3>
+                        <p class="card-description">Track your progress towards financial goals</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="goals-grid">
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <h4 class="goal-name">Emergency Fund</h4>
+                                    <p class="goal-deadline">Due: Dec 2024</p>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="circular-progress">
+                                        <svg class="progress-ring" width="96" height="96">
+                                            <circle class="progress-ring-bg" cx="48" cy="48" r="40"></circle>
+                                            <circle class="progress-ring-fill" cx="48" cy="48" r="40" style="stroke-dashoffset: 62.8;"></circle>
+                                        </svg>
+                                        <div class="progress-text">65%</div>
+                                    </div>
+                                </div>
+                                <div class="goal-amounts">
+                                    <div class="current-amount">₹65,000</div>
+                                    <div class="target-amount">of ₹1,00,000 goal</div>
+                                    <div class="remaining-amount">₹35,000 remaining</div>
+                                </div>
+                                <button class="btn btn-outline full-width">Add Money</button>
+                            </div>
+
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <h4 class="goal-name">New Laptop</h4>
+                                    <p class="goal-deadline">Due: Mar 2024</p>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="circular-progress">
+                                        <svg class="progress-ring" width="96" height="96">
+                                            <circle class="progress-ring-bg" cx="48" cy="48" r="40"></circle>
+                                            <circle class="progress-ring-fill" cx="48" cy="48" r="40" style="stroke-dashoffset: 151.3;"></circle>
+                                        </svg>
+                                        <div class="progress-text">40%</div>
+                                    </div>
+                                </div>
+                                <div class="goal-amounts">
+                                    <div class="current-amount">₹32,000</div>
+                                    <div class="target-amount">of ₹80,000 goal</div>
+                                    <div class="remaining-amount">₹48,000 remaining</div>
+                                </div>
+                                <button class="btn btn-outline full-width">Add Money</button>
+                            </div>
+
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <h4 class="goal-name">Summer Trip</h4>
+                                    <p class="goal-deadline">Due: Jun 2024</p>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="circular-progress">
+                                        <svg class="progress-ring" width="96" height="96">
+                                            <circle class="progress-ring-bg" cx="48" cy="48" r="40"></circle>
+                                            <circle class="progress-ring-fill" cx="48" cy="48" r="40" style="stroke-dashoffset: 25.1;"></circle>
+                                        </svg>
+                                        <div class="progress-text">89%</div>
+                                    </div>
+                                </div>
+                                <div class="goal-amounts">
+                                    <div class="current-amount">₹89,000</div>
+                                    <div class="target-amount">of ₹1,20,000 goal</div>
+                                    <div class="remaining-amount">₹31,000 remaining</div>
+                                </div>
+                                <button class="btn btn-outline full-width">Add Money</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="budget.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expenses - WealthWhiz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        ₹
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">WealthWhiz</span>
+                        <span class="logo-subtitle">Student Finance</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Navigation</span>
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+                        <li><a href="expenses.html" class="nav-item active"><i class="fas fa-credit-card"></i><span>Expenses</span></a></li>
+                        <li><a href="groups.html" class="nav-item"><i class="fas fa-users"></i><span>Group Expenses</span></a></li>
+                        <li><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a></li>
+                        <li><a href="budget.html" class="nav-item"><i class="fas fa-bullseye"></i><span>Budget & Goals</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">V</div>
+                    <div class="user-info">
+                        <span class="user-name">Vedika</span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Expense Tracking</h1>
+            </header>
+
+            <!-- Expenses Content -->
+            <div class="content">
+                <!-- Add Expense Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-plus"></i>
+                            Add New Expense
+                        </h3>
+                        <p class="card-description">Track your spending by adding expenses</p>
+                    </div>
+                    <div class="card-content">
+                        <form class="expense-form" id="expenseForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="amount">Amount (₹)</label>
+                                    <input type="number" id="amount" step="0.01" placeholder="0.00" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <select id="category" required>
+                                        <option value="">Select category</option>
+                                        <option value="food">Food</option>
+                                        <option value="transport">Transport</option>
+                                        <option value="education">Education</option>
+                                        <option value="entertainment">Entertainment</option>
+                                        <option value="shopping">Shopping</option>
+                                        <option value="health">Health</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="date">Date</label>
+                                    <input type="date" id="date" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="submit" class="btn btn-primary full-width">
+                                        Add Expense
+                                    </button>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="description">Description</label>
+                                    <textarea id="description" placeholder="What did you spend on?" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-filter"></i>
+                            Filter & Search
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="filter-section">
+                            <div class="search-container">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" id="searchInput" placeholder="Search expenses..." class="search-input" />
+                            </div>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-category="all">All</button>
+                                <button class="filter-btn" data-category="food">Food</button>
+                                <button class="filter-btn" data-category="transport">Transport</button>
+                                <button class="filter-btn" data-category="education">Education</button>
+                                <button class="filter-btn" data-category="entertainment">Entertainment</button>
+                                <button class="filter-btn" data-category="shopping">Shopping</button>
+                                <button class="filter-btn" data-category="health">Health</button>
+                                <button class="filter-btn" data-category="other">Other</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expenses List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Your Expenses</h3>
+                        <p class="card-description" id="expenseCount">Showing 5 of 5 expenses</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="expenses-list" id="expensesList">
+                            <div class="expense-item" data-category="food">
+                                <div class="expense-info">
+                                    <div class="expense-amount-circle">₹450</div>
+                                    <div class="expense-details">
+                                        <span class="expense-name">Coffee Shop</span>
+                                        <div class="expense-meta">
+                                            <span class="category-badge">Food</span>
+                                            <span class="expense-date">2024-01-15</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="expense-actions">
+                                    <button class="btn-icon" onclick="editExpense(1)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon delete" onclick="deleteExpense(1)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="expense-item" data-category="education">
+                                <div class="expense-info">
+                                    <div class="expense-amount-circle">₹8999</div>
+                                    <div class="expense-details">
+                                        <span class="expense-name">Textbooks</span>
+                                        <div class="expense-meta">
+                                            <span class="category-badge">Education</span>
+                                            <span class="expense-date">2024-01-14</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="expense-actions">
+                                    <button class="btn-icon" onclick="editExpense(2)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon delete" onclick="deleteExpense(2)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="expense-item" data-category="food">
+                                <div class="expense-info">
+                                    <div class="expense-amount-circle">₹3215</div>
+                                    <div class="expense-details">
+                                        <span class="expense-name">Grocery Store</span>
+                                        <div class="expense-meta">
+                                            <span class="category-badge">Food</span>
+                                            <span class="expense-date">2024-01-13</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="expense-actions">
+                                    <button class="btn-icon" onclick="editExpense(3)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon delete" onclick="deleteExpense(3)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="expense-item" data-category="transport">
+                                <div class="expense-info">
+                                    <div class="expense-amount-circle">₹2500</div>
+                                    <div class="expense-details">
+                                        <span class="expense-name">Bus Pass</span>
+                                        <div class="expense-meta">
+                                            <span class="category-badge">Transport</span>
+                                            <span class="expense-date">2024-01-10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="expense-actions">
+                                    <button class="btn-icon" onclick="editExpense(4)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon delete" onclick="deleteExpense(4)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="expense-item" data-category="entertainment">
+                                <div class="expense-info">
+                                    <div class="expense-amount-circle">₹1599</div>
+                                    <div class="expense-details">
+                                        <span class="expense-name">Movie Ticket</span>
+                                        <div class="expense-meta">
+                                            <span class="category-badge">Entertainment</span>
+                                            <span class="expense-date">2024-01-08</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="expense-actions">
+                                    <button class="btn-icon" onclick="editExpense(5)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon delete" onclick="deleteExpense(5)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="expenses.js"></script>
+</body>
+</html>

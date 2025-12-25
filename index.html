@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - WealthWhiz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        ₹
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">WealthWhiz</span>
+                        <span class="logo-subtitle">Student Finance</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Navigation</span>
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-item active"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+                        <li><a href="expenses.html" class="nav-item"><i class="fas fa-credit-card"></i><span>Expenses</span></a></li>
+                        <li><a href="groups.html" class="nav-item"><i class="fas fa-users"></i><span>Group Expenses</span></a></li>
+                        <li><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a></li>
+                        <li><a href="budget.html" class="nav-item"><i class="fas fa-bullseye"></i><span>Budget & Goals</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">V</div>
+                    <div class="user-info">
+                        <span class="user-name">Vedika</span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <span class="current-date" id="currentDate"></span>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div class="welcome-content">
+                        <h2 class="welcome-title">Welcome back, Vedika! 👋</h2>
+                        <p class="welcome-subtitle">Here's your financial overview for today</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='expenses.html'">
+                            <i class="fas fa-plus"></i> Add Expense
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.location.href='budget.html'">
+                            <i class="fas fa-bullseye"></i> Set Budget
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon income">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 class="summary-title">Total Income</h3>
+                            <p class="summary-amount" id="totalIncome">₹25,000</p>
+                            <span class="summary-change positive">+12% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon expense">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 class="summary-title">Total Expenses</h3>
+                            <p class="summary-amount" id="totalExpenses">₹18,450</p>
+                            <span class="summary-change negative">+8% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon balance">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 class="summary-title">Available Balance</h3>
+                            <p class="summary-amount" id="availableBalance">₹6,550</p>
+                            <span class="summary-change">Updated today</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon savings">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3 class="summary-title">Monthly Savings</h3>
+                            <p class="summary-amount" id="monthlySavings">₹4,200</p>
+                            <span class="summary-change positive">On track for goal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Analytics -->
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-line"></i>
+                                Spending Trend
+                            </h3>
+                            <div class="chart-controls">
+                                <select id="chartPeriod" class="chart-select">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30" selected>Last 30 days</option>
+                                    <option value="90">Last 3 months</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-placeholder">
+                                <div class="chart-info">
+                                    <i class="fas fa-chart-line chart-icon"></i>
+                                    <h4>Spending Overview</h4>
+                                    <p>Your expenses are trending well this month</p>
+                                    <div class="chart-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Average Daily:</span>
+                                            <span class="stat-value">₹615</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Peak Day:</span>
+                                            <span class="stat-value">₹2,500</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-pie"></i>
+                                Category Breakdown
+                            </h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="category-breakdown">
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-color food"></span>
+                                        <span class="category-name">Food & Dining</span>
+                                    </div>
+                                    <div class="category-amount">₹7,665</div>
+                                    <div class="category-percentage">41.5%</div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-color education"></span>
+                                        <span class="category-name">Education</span>
+                                    </div>
+                                    <div class="category-amount">₹8,999</div>
+                                    <div class="category-percentage">48.8%</div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-color transport"></span>
+                                        <span class="category-name">Transport</span>
+                                    </div>
+                                    <div class="category-amount">₹2,500</div>
+                                    <div class="category-percentage">13.6%</div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-color entertainment"></span>
+                                        <span class="category-name">Entertainment</span>
+                                    </div>
+                                    <div class="category-amount">₹1,599</div>
+                                    <div class="category-percentage">8.7%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity and Quick Actions -->
+                <div class="dashboard-bottom">
+                    <div class="recent-activity">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-clock"></i>
+                                    Recent Activity
+                                </h3>
+                                <a href="expenses.html" class="view-all">View All</a>
+                            </div>
+                            <div class="card-content">
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon expense">
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                        <div class="activity-details">
+                                            <span class="activity-title">Coffee Shop</span>
+                                            <span class="activity-meta">Food • ₹450 • 2 hours ago</span>
+                                        </div>
+                                        <div class="activity-amount">-₹450</div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon expense">
+                                            <i class="fas fa-book"></i>
+                                        </div>
+                                        <div class="activity-details">
+                                            <span class="activity-title">Textbooks</span>
+                                            <span class="activity-meta">Education • ₹8,999 • Yesterday</span>
+                                        </div>
+                                        <div class="activity-amount">-₹8,999</div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon income">
+                                            <i class="fas fa-arrow-up"></i>
+                                        </div>
+                                        <div class="activity-details">
+                                            <span class="activity-title">Monthly Allowance</span>
+                                            <span class="activity-meta">Income • ₹25,000 • 3 days ago</span>
+                                        </div>
+                                        <div class="activity-amount">+₹25,000</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-insights">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Quick Insights
+                                </h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="insights-list">
+                                    <div class="insight-item">
+                                        <i class="fas fa-info-circle insight-icon"></i>
+                                        <div class="insight-content">
+                                            <h4>Budget Alert</h4>
+                                            <p>You're 85% through your monthly budget</p>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <i class="fas fa-trophy insight-icon"></i>
+                                        <div class="insight-content">
+                                            <h4>Savings Goal</h4>
+                                            <p>You're on track to save ₹50,000 this year!</p>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <i class="fas fa-chart-line insight-icon"></i>
+                                        <div class="insight-content">
+                                            <h4>Spending Trend</h4>
+                                            <p>Your food expenses are 15% lower than last month</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Dashboard specific functionality
+        const API_BASE = 'http://localhost:5000/api';
+        const USER_ID = 1; // Default user ID for demo
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const currentDate = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('currentDate').textContent = currentDate;
+
+            // Load dashboard data
+            loadDashboardData();
+        });
+
+        async function loadDashboardData() {
+            try {
+                const response = await fetch(`${API_BASE}/dashboard/summary?user_id=${USER_ID}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    updateDashboardUI(data);
+                } else {
+                    console.error('Failed to load dashboard data');
+                    // Fallback to animated numbers with default values
+                    animateDashboardNumbers();
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                // Fallback to animated numbers with default values
+                animateDashboardNumbers();
+            }
+        }
+
+        function updateDashboardUI(data) {
+            // Animate numbers with real data
+            const incomeElement = document.getElementById('totalIncome');
+            if (incomeElement) {
+                WealthWhiz.animateValue(incomeElement, 0, data.total_income, 1500);
+            }
+
+            const expensesElement = document.getElementById('totalExpenses');
+            if (expensesElement) {
+                WealthWhiz.animateValue(expensesElement, 0, data.total_expenses, 1500);
+            }
+
+            const balanceElement = document.getElementById('availableBalance');
+            if (balanceElement) {
+                WealthWhiz.animateValue(balanceElement, 0, data.available_balance, 1500);
+            }
+
+            const savingsElement = document.getElementById('monthlySavings');
+            if (savingsElement) {
+                WealthWhiz.animateValue(savingsElement, 0, data.monthly_savings, 1500);
+            }
+
+            // Update category breakdown
+            updateCategoryBreakdown(data.category_breakdown);
+
+            // Update recent activity
+            updateRecentActivity(data.recent_expenses);
+        }
+
+        function updateCategoryBreakdown(categoryBreakdown) {
+            const categoryContainer = document.querySelector('.category-breakdown');
+            if (!categoryContainer || !categoryBreakdown) return;
+
+            const total = Object.values(categoryBreakdown).reduce((sum, amount) => sum + amount, 0);
+            
+            let categoryHTML = '';
+            Object.entries(categoryBreakdown).forEach(([category, amount]) => {
+                const percentage = total > 0 ? ((amount / total) * 100).toFixed(1) : 0;
+                const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
+                
+                categoryHTML += `
+                    <div class="category-item">
+                        <div class="category-info">
+                            <span class="category-color ${category}"></span>
+                            <span class="category-name">${categoryName}</span>
+                        </div>
+                        <div class="category-amount">₹${amount.toLocaleString()}</div>
+                        <div class="category-percentage">${percentage}%</div>
+                    </div>
+                `;
+            });
+
+            if (categoryHTML) {
+                categoryContainer.innerHTML = categoryHTML;
+            }
+        }
+
+        function updateRecentActivity(recentExpenses) {
+            const activityList = document.querySelector('.activity-list');
+            if (!activityList || !recentExpenses) return;
+
+            let activityHTML = '';
+            recentExpenses.forEach(expense => {
+                const date = new Date(expense.date);
+                const timeAgo = getTimeAgo(date);
+                
+                activityHTML += `
+                    <div class="activity-item">
+                        <div class="activity-icon expense">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="activity-details">
+                            <span class="activity-title">${expense.description}</span>
+                            <span class="activity-meta">${expense.category} • ₹${expense.amount} • ${timeAgo}</span>
+                        </div>
+                        <div class="activity-amount">-₹${expense.amount}</div>
+                    </div>
+                `;
+            });
+
+            if (activityHTML) {
+                activityList.innerHTML = activityHTML;
+            }
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            return date.toLocaleDateString();
+        }
+
+        function animateDashboardNumbers() {
+            // Fallback animation with default values
+            const incomeElement = document.getElementById('totalIncome');
+            if (incomeElement) {
+                WealthWhiz.animateValue(incomeElement, 0, 25000, 1500);
+            }
+
+            const expensesElement = document.getElementById('totalExpenses');
+            if (expensesElement) {
+                WealthWhiz.animateValue(expensesElement, 0, 18450, 1500);
+            }
+
+            const balanceElement = document.getElementById('availableBalance');
+            if (balanceElement) {
+                WealthWhiz.animateValue(balanceElement, 0, 6550, 1500);
+            }
+
+            const savingsElement = document.getElementById('monthlySavings');
+            if (savingsElement) {
+                WealthWhiz.animateValue(savingsElement, 0, 4200, 1500);
+            }
+        }
+    </script>
+</body>
+</html>

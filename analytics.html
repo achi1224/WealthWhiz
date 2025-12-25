@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analytics - WealthWhiz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Additional inline styles for stat header icon alignment */
+      .stat-header {
+        display: flex;
+        align-items: center;
+      }
+      .stat-title {
+        flex-grow: 1;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .stat-icon {
+        margin-left: auto; /* push icon to far right */
+        font-size: 1.5rem;
+        color: var(--text-muted);
+      }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">₹</div> <!-- replaced icon with text -->
+                    <div class="logo-text">
+                        <span class="logo-title">WealthWhiz</span>
+                        <span class="logo-subtitle">Student Finance</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Navigation</span>
+                    <ul class="nav-menu">
+                        <li>
+                            <a href="index.html" class="nav-item"
+                              ><i class="fas fa-home"></i><span>Dashboard</span></a
+                            >
+                        </li>
+                        <li>
+                            <a href="expenses.html" class="nav-item"
+                              ><i class="fas fa-credit-card"></i><span>Expenses</span></a
+                            >
+                        </li>
+                        <li>
+                            <a href="groups.html" class="nav-item"
+                              ><i class="fas fa-users"></i><span>Group Expenses</span></a
+                            >
+                        </li>
+                        <li>
+                            <a href="analytics.html" class="nav-item active"
+                              ><i class="fas fa-chart-bar"></i><span>Analytics</span></a
+                            >
+                        </li>
+                        <li>
+                            <a href="budget.html" class="nav-item"
+                              ><i class="fas fa-bullseye"></i><span>Budget & Goals</span></a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">V</div>
+                    <div class="user-info">
+                        <span class="user-name">Vedika </span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Analytics</h1>
+                <select class="time-range-select">
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+            </header>
+
+            <!-- Analytics Content -->
+            <div class="content">
+                <!-- Overview Cards -->
+                <div class="stats-grid-3">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Average Daily Spending</span>
+                            <i class="fas fa-chart-line stat-icon"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">₹1,845</div>
+                            <div class="stat-change positive">
+                                -5.2% from last month
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Top Category</span>
+                            <i class="fas fa-chart-pie stat-icon"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">Food</div>
+                            <div class="stat-change">
+                                45% of total spending
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Budget Efficiency</span>
+                            <i class="fas fa-chart-bar stat-icon"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value emerald">92%</div>
+                            <div class="stat-change">
+                                Staying within budget
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-line"></i>
+                                Spending Trends
+                            </h3>
+                            <p class="card-description">Your spending patterns over time</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-placeholder large">
+                                <i class="fas fa-chart-bar chart-icon"></i>
+                                <p class="chart-title">Spending Trends Chart</p>
+                                <p class="chart-text">Interactive chart will be displayed here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-pie"></i>
+                                Category Breakdown
+                            </h3>
+                            <p class="card-description">Where your money goes</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="category-breakdown">
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <div class="category-color emerald"></div>
+                                        <span class="category-name">Food</span>
+                                    </div>
+                                    <div class="category-amount">
+                                        <span class="amount">₹24,550</span>
+                                        <span class="percentage">45%</span>
+                                    </div>
+                                    <div class="category-bar">
+                                        <div class="bar-fill emerald" style="width: 45%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <div class="category-color blue"></div>
+                                        <span class="category-name">Transport</span>
+                                    </div>
+                                    <div class="category-amount">
+                                        <span class="amount">₹8,925</span>
+                                        <span class="percentage">16%</span>
+                                    </div>
+                                    <div class="category-bar">
+                                        <div class="bar-fill blue" style="width: 16%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <div class="category-color purple"></div>
+                                        <span class="category-name">Education</span>
+                                    </div>
+                                    <div class="category-amount">
+                                        <span class="amount">₹15,675</span>
+                                        <span class="percentage">29%</span>
+                                    </div>
+                                    <div class="category-bar">
+                                        <div class="bar-fill purple" style="width: 29%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <div class="category-color orange"></div>
+                                        <span class="category-name">Entertainment</span>
+                                    </div>
+                                    <div class="category-amount">
+                                        <span class="amount">₹5,430</span>
+                                        <span class="percentage">10%</span>
+                                    </div>
+                                    <div class="category-bar">
+                                        <div class="bar-fill orange" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget vs Actual Comparison -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-calendar"></i>
+                            Budget vs Actual Comparison
+                        </h3>
+                        <p class="card-description">Track how well you're sticking to your budget</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="budget-comparison">
+                            <div class="comparison-item">
+                                <div class="comparison-header">
+                                    <span class="month">Jan</span>
+                                    <div class="amounts">
+                                        <span class="budget-amount">Budget: ₹60,000</span>
+                                        <span class="actual-amount positive">Actual: ₹54,500</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="budget-bar"></div>
+                                    <div class="actual-bar positive" style="width: 90.8%"></div>
+                                </div>
+                            </div>
+
+                            <div class="comparison-item">
+                                <div class="comparison-header">
+                                    <span class="month">Feb</span>
+                                    <div class="amounts">
+                                        <span class="budget-amount">Budget: ₹60,000</span>
+                                        <span class="actual-amount negative">Actual: ₹67,800</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="budget-bar"></div>
+                                    <div class="actual-bar negative" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div class="comparison-item">
+                                <div class="comparison-header">
+                                    <span class="month">Mar</span>
+                                    <div class="amounts">
+                                        <span class="budget-amount">Budget: ₹60,000</span>
+                                        <span class="actual-amount positive">Actual: ₹52,300</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="budget-bar"></div>
+                                    <div class="actual-bar positive" style="width: 87.2%"></div>
+                                </div>
+                            </div>
+
+                            <div class="comparison-item">
+                                <div class="comparison-header">
+                                    <span class="month">Apr</span>
+                                    <div class="amounts">
+                                        <span class="budget-amount">Budget: ₹60,000</span>
+                                        <span class="actual-amount negative">Actual: ₹61,200</span>
+                                    </div>
+                                </div>
+                                <div class="comparison-bar">
+                                    <div class="budget-bar"></div>
+                                    <div class="actual-bar negative" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">💡 Smart Insights</h3>
+                        <p class="card-description">AI-powered spending insights and recommendations</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="insights-list">
+                            <div class="insight-item positive">
+                                <p class="insight-text">
+                                    Great job! You've reduced your food spending by 12% this month.
+                                </p>
+                            </div>
+                            <div class="insight-item warning">
+                                <p class="insight-text">
+                                    Consider setting a stricter budget for entertainment - you're 25% over this month.
+                                </p>
+                            </div>
+                            <div class="insight-item info">
+                                <p class="insight-text">
+                                    Your transport costs are consistent. Consider a monthly pass to save more.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Analytics page functionality
+        const API_BASE = 'http://localhost:5000/api';
+        const USER_ID = 1; // Default user ID for demo
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const rangeSelect = document.querySelector('.time-range-select');
+            if (rangeSelect) {
+                rangeSelect.addEventListener('change', function() {
+                    const v = this.value;
+                    const days = v === 'weekly' ? 7 : v === 'yearly' ? 365 : 30;
+                    loadAnalyticsData(days);
+                });
+            }
+            // Default to Monthly
+            loadAnalyticsData(30);
+        });
+
+        async function loadAnalyticsData(days = 30) {
+            try {
+                // Load spending trends
+                let trendsData;
+                const trendsResponse = await fetch(`${API_BASE}/analytics/spending-trends?user_id=${USER_ID}&days=${days}`);
+                if (trendsResponse.ok) {
+                    trendsData = await trendsResponse.json();
+                    updateSpendingTrends(trendsData);
+                }
+
+                // Load budget comparison
+                const budgetResponse = await fetch(`${API_BASE}/analytics/budget-comparison?user_id=${USER_ID}`);
+                if (budgetResponse.ok) {
+                    const budgetData = await budgetResponse.json();
+                    updateBudgetComparison(budgetData);
+                }
+
+                // Update overview stats
+                if (trendsData) {
+                    updateOverviewStats(trendsData);
+                }
+
+            } catch (error) {
+                console.error('Error loading analytics data:', error);
+            }
+        }
+
+        function updateSpendingTrends(data) {
+            if (!data || !data.category_totals) return;
+
+            // Update category breakdown
+            const categoryBreakdown = document.querySelector('.category-breakdown');
+            if (categoryBreakdown) {
+                const total = data.total_spending || 0;
+                let categoryHTML = '';
+
+                Object.entries(data.category_totals).forEach(([category, amount]) => {
+                    const percentage = total > 0 ? Math.round((amount / total) * 100) : 0;
+                    const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
+                    
+                    categoryHTML += `
+                        <div class="category-item">
+                            <div class="category-info">
+                                <div class="category-color ${category}"></div>
+                                <span class="category-name">${categoryName}</span>
+                            </div>
+                            <div class="category-amount">
+                                <span class="amount">₹${amount.toLocaleString()}</span>
+                                <span class="percentage">${percentage}%</span>
+                            </div>
+                            <div class="category-bar">
+                                <div class="bar-fill ${category}" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if (categoryHTML) {
+                    categoryBreakdown.innerHTML = categoryHTML;
+                }
+            }
+        }
+
+        function updateBudgetComparison(budgetData) {
+            if (!budgetData || !Array.isArray(budgetData)) return;
+
+            const comparisonContainer = document.querySelector('.budget-comparison');
+            if (!comparisonContainer) return;
+
+            let comparisonHTML = '';
+            budgetData.forEach(item => {
+                const percentage = Math.min(item.percentage || 0, 100);
+                const isOverBudget = percentage > 100;
+                const statusClass = isOverBudget ? 'negative' : 'positive';
+                
+                comparisonHTML += `
+                    <div class="comparison-item">
+                        <div class="comparison-header">
+                            <span class="month">${item.category}</span>
+                            <div class="amounts">
+                                <span class="budget-amount">Budget: ₹${item.budget.toLocaleString()}</span>
+                                <span class="actual-amount ${statusClass}">Actual: ₹${item.spent.toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="budget-bar"></div>
+                            <div class="actual-bar ${statusClass}" style="width: ${Math.min(percentage, 100)}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (comparisonHTML) {
+                comparisonContainer.innerHTML = comparisonHTML;
+            }
+        }
+
+        function updateOverviewStats(data) {
+            if (!data) return;
+
+            // Update average daily spending
+            const avgDaily = data.total_spending ? Math.round(data.total_spending / 30) : 0;
+            const avgDailyElement = document.querySelector('.stat-card:first-child .stat-value');
+            if (avgDailyElement) {
+                avgDailyElement.textContent = `₹${avgDaily.toLocaleString()}`;
+            }
+
+            // Update top category
+            if (data.category_totals) {
+                const topCategory = Object.entries(data.category_totals)
+                    .sort(([,a], [,b]) => b - a)[0];
+                
+                if (topCategory) {
+                    const topCategoryElement = document.querySelector('.stat-card:nth-child(2) .stat-value');
+                    if (topCategoryElement) {
+                        topCategoryElement.textContent = topCategory[0].charAt(0).toUpperCase() + topCategory[0].slice(1);
+                    }
+
+                    const topCategoryPercentage = Math.round((topCategory[1] / data.total_spending) * 100);
+                    const topCategoryChange = document.querySelector('.stat-card:nth-child(2) .stat-change');
+                    if (topCategoryChange) {
+                        topCategoryChange.textContent = `${topCategoryPercentage}% of total spending`;
+                    }
+                }
+            }
+
+            // Update insights based on data
+            updateInsights(data);
+        }
+
+        function updateInsights(data) {
+            const insightsList = document.querySelector('.insights-list');
+            if (!insightsList || !data.category_totals) return;
+
+            const insights = [];
+            const total = data.total_spending || 0;
+
+            // Generate insights based on spending patterns
+            Object.entries(data.category_totals).forEach(([category, amount]) => {
+                const percentage = total > 0 ? (amount / total) * 100 : 0;
+                
+                if (percentage > 40) {
+                    insights.push({
+                        type: 'warning',
+                        text: `Your ${category} spending is ${percentage.toFixed(1)}% of total expenses. Consider reviewing this category.`
+                    });
+                } else if (percentage < 10 && amount > 0) {
+                    insights.push({
+                        type: 'positive',
+                        text: `Great control on ${category} spending - only ${percentage.toFixed(1)}% of your budget.`
+                    });
+                }
+            });
+
+            // Add general insights
+            if (data.expense_count > 20) {
+                insights.push({
+                    type: 'info',
+                    text: `You've made ${data.expense_count} transactions. Consider consolidating similar purchases.`
+                });
+            }
+
+            // Update insights HTML
+            let insightsHTML = '';
+            insights.slice(0, 3).forEach(insight => {
+                insightsHTML += `
+                    <div class="insight-item ${insight.type}">
+                        <p class="insight-text">${insight.text}</p>
+                    </div>
+                `;
+            });
+
+            if (insightsHTML) {
+                insightsList.innerHTML = insightsHTML;
+            }
+        }
+    </script>
+</body>
+</html>
